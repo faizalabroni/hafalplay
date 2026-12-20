@@ -1,7 +1,7 @@
 # Arsitektur
 
-HafalPlay adalah **satu halaman statis** (SPA tanpa router) dengan vanilla JS.
-Tidak ada backend, tidak ada build step, tidak ada dependensi saat runtime.
+HafalPlay satu halaman statis (SPA tanpa router) dengan vanilla JS. Tidak ada
+backend, build step, maupun dependensi saat runtime.
 
 ```
 Browser
@@ -37,7 +37,7 @@ State `ui` (mode, level, filter, surah, round) ada di memori; tidak disimpan.
 | `rewards` | `viewRewards()` | 12 kartu hadiah berdasarkan total bintang |
 | `settings` | `viewSettings()` | suara, qari, autoplay, ganti profil, reset |
 
-Semua aksi UI memakai **satu event delegation** di `.app` lewat atribut
+Semua aksi UI memakai satu event delegation di `.app` lewat atribut
 `data-act` (`place`, `undo`, `set-mode`, `audio-surah`, …). Tidak ada listener
 per elemen, jadi render ulang murah.
 
@@ -75,18 +75,18 @@ Disimpan di `localStorage` dengan kunci `hafalplay.v2`:
 }
 ```
 
-- `progress[surahNo][ayahIndex] = bintang` (1–3). Hanya bintang tertinggi yang
-  disimpan (tidak pernah turun).
+- `progress[surahNo][ayahIndex] = bintang` (1–3). Yang disimpan hanya bintang
+  tertinggi; nilainya tidak pernah turun.
 - `last` dipakai kartu "Lanjutkan main".
 - Total bintang = jumlah semua nilai bintang. Maksimum 18.708.
 - Kartu hadiah (`CARD_TIERS`) dibuka berdasarkan total bintang.
 
-Progres bersifat **per perangkat** — belum ada sinkronisasi antar perangkat.
-Ganti/ hapus data browser = progres hilang.
+Progres tersimpan per perangkat; belum ada sinkronisasi antar perangkat. Menghapus
+data browser juga menghapus progres.
 
 ## Mesin permainan
 
-Sumber kata depends on mode:
+Unit yang disusun tergantung mode:
 
 | Mode | Unit yang disusun | Arah |
 |---|---|---|
@@ -103,7 +103,7 @@ Sumber kata depends on mode:
 Interaksi (`place`):
 
 - `expected = parts[part][placed.length]`
-- Cocok berdasarkan **teks** (`chip.t === expected.t`) — penting karena ada kata
+- Cocok berdasarkan **teks** (`chip.t === expected.t`), penting karena ada kata
   yang berulang dalam satu ayat; chip identik saling menggantikan.
 - Salah → `mistakes++`, chip bergetar, slot bergetar (tidak dihitung permanen).
 - Semua benar → bagian selesai; kalau masih ada bagian, lanjut otomatis;
@@ -122,8 +122,8 @@ level 2 tidak. Tidak ada perbedaan logika penilaian.
 
 ```js
 const RECITERS = {
-  alafasy:  { base: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/' },
-  husary:   { base: '…/64/ar.husary/' },
+  alafasy:    { base: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/' },
+  husary:     { base: '…/64/ar.husary/' },
   abdulbasit: { base: '…/192/ar.abdulbasitmurattal/' }
 };
 ```
@@ -142,11 +142,11 @@ const RECITERS = {
 ### Cache audio
 
 `sw.js` menyimpan file `.mp3` ke cache terpisah `hafalplay-audio-v1`, maksimal
-**400 ayat** (yang paling lama dihapus). Artinya ayat yang sudah pernah didengar
-bisa diputar ulang saat offline. Audio belum diunduh massal.
+400 ayat (yang paling lama dihapus). Ayat yang sudah pernah didengar bisa diputar
+ulang saat offline. Audio belum diunduh massal.
 
-Untuk hosting sendiri: `scripts/download-audio.py`, lalu ganti `base` menjadi
-`audio/`. Detail di [DATA.md](DATA.md).
+Untuk hosting sendiri: jalankan `scripts/download-audio.py`, lalu ganti `base`
+menjadi `audio/`. Detail di [DATA.md](DATA.md).
 
 ## Service worker
 
@@ -158,8 +158,8 @@ Untuk hosting sendiri: `scripts/download-audio.py`, lalu ganti `base` menjadi
 
 - Precache: `/`, `index.html`, `style.css`, `app.js`, `quran-data.js`,
   manifest, ikon.
-- Nama cache memakai `VERSION` (`hafalplay-v3`). **Selalu naikkan `VERSION`
-  saat aset yang di-precache berubah**, supaya pengguna mendapat versi baru.
+- Nama cache memakai `VERSION` (`hafalplay-v3`). Naikkan `VERSION` setiap kali
+  aset yang di-precache berubah, supaya pengguna mendapat versi baru.
 - `skipWaiting()` + `clients.claim()` membuat SW baru langsung aktif.
 
 ## Header & CSP
@@ -173,7 +173,7 @@ Untuk hosting sendiri: `scripts/download-audio.py`, lalu ganti `base` menjadi
 - `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
   `Permissions-Policy`.
 
-Kalau menambah domain eksternal (mis. qari baru), **tambahkan host-nya ke CSP**
+Kalau menambah domain eksternal (mis. qari baru), tambahkan host-nya ke CSP
 `media-src` & `connect-src` di kedua file.
 
 ## Build & deploy
@@ -183,17 +183,17 @@ Tidak ada kompilasi. `npm run build` hanya menyalin daftar file di
 
 ## Titik ekstensi yang wajar
 
-- `RECITERS` — qari baru.
-- `CARD_TIERS` — ambang kartu hadiah.
-- `MAX_UNITS` — panjang maksimum satu bagian.
-- `sw.js` `VERSION` — rilis aset.
-- `AVATARS` — pilihan avatar.
-- Menambah bahasa: kalau nanti ada, teks UI terkumpul di fungsi `view*` dan
-  `app.js`; belum ada lapisan i18n.
+- `RECITERS`: qari baru.
+- `CARD_TIERS`: ambang kartu hadiah.
+- `MAX_UNITS`: panjang maksimum satu bagian.
+- `sw.js` `VERSION`: rilis aset.
+- `AVATARS`: pilihan avatar.
+- Menambah bahasa: teks UI tersebar di fungsi `view*` dan `app.js`; belum ada
+  lapisan i18n.
 
 ## Batasan yang diketahui
 
 - Progres hanya lokal (tanpa akun/backend).
 - Audio butuh internet pada pemutaran pertama.
 - Terjemahan diambil dari sumber statis; belum ada pilihan beberapa terjemahan.
-- Tidak ada tes otomatis di browser — `npm run validate` hanya memeriksa data.
+- Belum ada tes otomatis di browser; `npm run validate` hanya memeriksa data.

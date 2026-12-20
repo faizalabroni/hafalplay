@@ -27,20 +27,20 @@ window.QURAN = {
 
 - `ayat[i]` = `[teks Arab, terjemahan Indonesia]`, urut sesuai mushaf.
 - `juz` = daftar juz yang dilalui surah itu (mis. Al-Baqarah `[1,2,3]`).
-- Dipopulerkan sebagai `window.QURAN`, dimuat lewat `<script src="/quran-data.js">`
-  (bukan `fetch`) supaya jalan di `file://` maupun HTTPS tanpa CORS.
+- Dimuat lewat `<script src="/quran-data.js">`, bukan `fetch`, supaya jalan di
+  `file://` maupun HTTPS tanpa CORS.
 
 ## Sumber
 
 | Bagian | Sumber |
 |---|---|
 | Teks Arab Utsmani | npm `quran-json@3.1.2` → `dist/quran_id.json` |
-| Terjemahan Indonesia | paket yang sama — terjemahan Kementerian Agama RI |
+| Terjemahan Indonesia | paket yang sama; terjemahan Kementerian Agama RI |
 | Pembagian juz | `https://api.alquran.cloud/v1/meta` → `data.juzs.references` |
 
-Lisensi kode HafalPlay adalah MIT, tetapi **isi teks/terjemahan mengikuti sumber
-masing-masing**. Sebelum penggunaan komersial, periksa ketentuan terjemahan
-Kemenag dan data `quran-json`. Sertakan atribusi di halaman/README.
+Kode HafalPlay berlisensi MIT. Isi teks dan terjemahan mengikuti sumber
+masing-masing. Sebelum penggunaan komersial, periksa ketentuan terjemahan Kemenag
+dan data `quran-json`. Sertakan atribusi di halaman/README.
 
 ## Membangun ulang
 
@@ -49,18 +49,18 @@ npm run data      # = python3 scripts/build-data.py
 npm run validate
 ```
 
-Script mengunduh sumber, lalu menulis ulang `quran-data.js` di root.
-Butuh koneksi internet dan Python 3 (stdlib saja).
+Script mengunduh sumber, lalu menulis ulang `quran-data.js` di root. Butuh koneksi
+internet dan Python 3 (stdlib saja).
 
 **Jangan edit `quran-data.js` manual.** Perbaikan teks harus lewat sumber atau
 script; sertakan rujukan di PR.
 
 ### Rumus juz
 
-`build-data.py` menandai sebuah ayat masuk juz *n* bila ayat itu berada pada/sesudah
-titik awal juz *n* (dan sebelum titik awal juz berikutnya). Daftar titik awal
-berasal dari API. Hasilnya: setiap surah punya array `juz` berurutan, dipakai
-untuk filter di halaman depan.
+`build-data.py` menandai sebuah ayat masuk juz *n* bila ayat itu berada pada atau
+sesudah titik awal juz *n* (dan sebelum titik awal juz berikutnya). Daftar titik
+awal berasal dari API. Hasilnya, setiap surah punya array `juz` berurutan yang
+dipakai untuk filter di halaman depan.
 
 ## Validasi
 
@@ -81,8 +81,8 @@ CI menjalankan pemeriksaan yang sama di setiap push/PR.
 base + (surah.start + ayahIndex) + '.mp3'
 ```
 
-`surah.start` adalah nomor ayat global (1-based). Al-Fatihah ayat 1 = `1`,
-An-Nas ayat 6 = `6236`, Al-Ikhlas ayat 1 = `6222`.
+`surah.start` adalah nomor ayat global (1-based). Al-Fatihah ayat 1 = `1`, An-Nas
+ayat 6 = `6236`, Al-Ikhlas ayat 1 = `6222`.
 
 Contoh:
 
@@ -100,8 +100,8 @@ Qari bawaan:
 | `husary` | Mahmoud Al-Husary | `…/64/ar.husary/` |
 | `abdulbasit` | Abdul Basit | `…/192/ar.abdulbasitmurattal/` |
 
-Menambah qari = tambah entri di `RECITERS` (`app.js`) dan daftarkan host-nya di
-CSP `media-src`/`connect-src` (`_headers` dan `deploy/nginx.conf`).
+Untuk menambah qari, tambahkan entri di `RECITERS` (`app.js`) dan daftarkan
+host-nya di CSP `media-src`/`connect-src` (`_headers` dan `deploy/nginx.conf`).
 
 ### Kenapa bukan dari YouTube
 
@@ -124,9 +124,9 @@ Lalu di `RECITERS`:
 alafasy: { …, base: 'audio/' }
 ```
 
-- Jangan lupa tambahkan `audio/` ke daftar file yang di-deploy (script build) dan
-  pastikan CSP `media-src` mengizinkan `'self'` (sudah).
-- Skrip ini mengambil dari CDN yang sama. **Cek izin rekaman** sebelum
+- Tambahkan `audio/` ke daftar file yang di-deploy (script build) dan pastikan
+  CSP `media-src` mengizinkan `'self'` (sudah).
+- Skrip ini mengambil dari CDN yang sama. Periksa izin rekaman sebelum
   mendistribusikan ulang, terutama untuk produk berbayar.
 - Kapasitas: 564 ayat Juz 30 ± 28 MB; seluruh 6.236 ayat ± 300 MB.
 - Service worker tetap akan cache 400 ayat terakhir yang diputar.
@@ -136,7 +136,7 @@ alafasy: { …, base: 'audio/' }
 Saat ini hanya ada satu terjemahan per ayat. Kalau ingin menambah pilihan
 bahasa/terjemahan:
 
-1. Tambahkan field di format data (mis. `ayat[i][2]`) — ini perubahan format,
+1. Tambahkan field di format data (mis. `ayat[i][2]`). Ini perubahan format,
    diskusikan dulu di issue.
 2. Perbarui `scripts/build-data.py`, `docs/ARCHITECTURE.md`, dan `app.js`.
 3. Naikkan `VERSION` di `sw.js` (data berubah → cache harus diganti).

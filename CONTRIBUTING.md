@@ -1,8 +1,7 @@
 # Panduan Kontribusi
 
-Terima kasih sudah mau ikut bangun HafalPlay. Proyek ini sengaja kecil dan
-sederhana: **vanilla HTML/CSS/JS, tanpa dependensi, tanpa build step**. Jadi
-kontribusi tidak perlu tooling berat.
+Terima kasih sudah mau ikut bangun HafalPlay. Proyeknya vanilla HTML/CSS/JS tanpa
+dependensi dan tanpa build step, jadi tidak perlu tooling berat untuk berkontribusi.
 
 ## Sebelum mulai
 
@@ -13,7 +12,7 @@ kontribusi tidak perlu tooling berat.
 
 ## Setup
 
-Butuh **Node.js 18+** untuk script bantu. Tidak ada `npm install` — proyek ini
+Butuh **Node.js 18+** untuk script bantu. Tidak ada `npm install` karena proyek ini
 tidak punya dependensi.
 
 ```bash
@@ -35,13 +34,13 @@ npm run data       # bangkitkan ulang quran-data.js (butuh internet + Python 3)
 
 | Jenis | Contoh |
 |---|---|
-| 🐞 Bug | tampilan rusak di layar kecil, progres tidak tersimpan, audio gagal |
-| ✨ Fitur | mode latihan mendengar, unduh audio per surah, statistik orang tua |
-| 📖 Data | koreksi teks/terjemahan, perbaikan pembagian juz (lihat aturan di bawah) |
-| 🎧 Audio | menambah qari baru yang sumbernya jelas & boleh dipakai |
-| ♿ Aksesibilitas | kontras, ukuran tap target, label tombol, navigasi keyboard |
-| 🌐 Bahasa | dukungan i18n (belum ada — kontribusi besar yang bagus) |
-| 📚 Dokumentasi | memperbaiki tulisan, menambah contoh, terjemahan README |
+| Bug | tampilan rusak di layar kecil, progres tidak tersimpan, audio gagal |
+| Fitur | mode latihan mendengar, unduh audio per surah, statistik orang tua |
+| Data | koreksi teks/terjemahan, perbaikan pembagian juz (lihat aturan di bawah) |
+| Audio | menambah qari baru yang sumbernya jelas & boleh dipakai |
+| Aksesibilitas | kontras, ukuran tap target, label tombol, navigasi keyboard |
+| Bahasa | dukungan i18n; belum ada dan masih terbuka |
+| Dokumentasi | memperbaiki tulisan, menambah contoh, terjemahan README |
 
 ## Aturan penting untuk data Qur'an
 
@@ -57,14 +56,14 @@ berpengaruh, jadi:
 - Sertakan **sumber** untuk setiap koreksi teks/terjemahan (nama mushaf, kitab
   tafsir, atau tautan). Koreksi tanpa rujukan kemungkinan besar tidak diterima.
 - Jangan mengubah jumlah ayat, urutan surah, atau nomor surah tanpa diskusi.
-- PR yang menyentuh `quran-data.js` akan ditinjau manual — mohon sabar.
+- PR yang menyentuh `quran-data.js` ditinjau manual, jadi mohon sabar.
 - Untuk mengubah pembagian juz, ubah sumber di `scripts/build-data.py`
-  (`juz_of`) — bukan file datanya.
+  (`juz_of`), bukan file datanya.
 
 ## Pedoman kode
 
-- **Tanpa framework, tanpa dependensi runtime, tanpa build.** Kalau butuh
-  pustaka, tanyakan dulu — kemungkinan besar cukup ditulis manual.
+- Tanpa framework, tanpa dependensi runtime, tanpa build. Kalau butuh pustaka,
+  tanyakan dulu; kemungkinan besar cukup ditulis manual.
 - `app.js` ditulis sebagai IIFE (satu namespace), tetap ES2017+ yang didukung
   browser modern. Jangan menambah global baru.
 - Gaya: 2 spasi, kutip tunggal, titik koma, `const`/`let`.
@@ -94,10 +93,9 @@ Syarat: sumber audio jelas, boleh dipakai, dan urutan file = nomor ayat global
 (lihat [docs/DATA.md](docs/DATA.md)). Tambahkan juga ke daftar qari di
 `docs/DATA.md`.
 
-### Menambah/mengubah kartu hadiah
+### Menambah atau mengubah kartu hadiah
 
-Ambang batas ada di `CARD_TIERS` (`app.js`). Perlu diingat total bintang maksimal
-adalah 3 × 6.236 = 18.708.
+Ambang batas ada di `CARD_TIERS` (`app.js`). Total bintang maksimal 3 × 6.236 = 18.708.
 
 ## Commit & PR
 
@@ -113,11 +111,11 @@ chore: perbarui versi service worker
 
 Alur:
 
-1. Fork repo → buat branch dari `main`: `feat/...`, `fix/...`, `docs/...`.
+1. Fork repo, buat branch dari `main`: `feat/...`, `fix/...`, `docs/...`.
 2. Commit kecil-kecil dan jelas.
 3. Jalankan `npm run validate` dan `npm run build` (pastikan sukses).
 4. Buka Pull Request ke `main`, isi template yang tersedia.
-5. Jika ada perubahan UI, **sertakan screenshot** sebelum/sesudah (HP dan desktop).
+5. Jika ada perubahan UI, sertakan screenshot sebelum/sesudah (HP dan desktop).
 
 ### Checklist sebelum PR
 
@@ -126,7 +124,7 @@ Alur:
 - [ ] Sudah coba di layar kecil (mis. 360–430 px) dan desktop
 - [ ] Progres tersimpan setelah refresh
 - [ ] Tidak ada error di console browser
-- [ ] Service worker di-bump (`VERSION` di `sw.js`) **jika** aset yang di-cache berubah
+- [ ] Service worker di-bump (`VERSION` di `sw.js`) jika aset yang di-cache berubah
 - [ ] Teks/terjemahan Qur'an disertai rujukan
 - [ ] Screenshot dilampirkan untuk perubahan tampilan
 
@@ -142,9 +140,9 @@ Sertakan:
 
 ## Kode etik
 
-Berlaku akrab dan saling menghormati. Tidak ada toleransi untuk pelecehan,
-ujaran kebencian, atau konten yang merendahkan. Karena proyek ini menyangkut
-Al-Qur'an, jaga adab dalam berdiskusi — kritik ke kode, bukan ke orang.
+Berlaku akrab dan saling menghormati. Tidak ada toleransi untuk pelecehan, ujaran
+kebencian, atau konten yang merendahkan. Karena proyek ini menyangkut Al-Qur'an,
+jaga adab dalam berdiskusi: kritik kode, bukan orangnya.
 
 ## Lisensi kontribusi
 
