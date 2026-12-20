@@ -1,0 +1,3 @@
+# data Qur'an dibangkitkan otomatis — jangan tampilkan diff-nya
+quran-data.js -diff linguist-generated=true
+*.png binary

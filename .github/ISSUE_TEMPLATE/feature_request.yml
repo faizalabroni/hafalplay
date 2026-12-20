@@ -1,0 +1,28 @@
+name: Usul fitur
+description: Ide fitur atau perbaikan pengalaman belajar.
+title: 'feat: '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah / kebutuhan
+      description: Untuk siapa, dan kenapa perlu?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Usulan solusi
+    validations:
+      required: true
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatif yang sudah dipertimbangkan
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Catatan
+      options:
+        - label: Saya bersedia mengerjakan PR-nya (kalau disetujui)

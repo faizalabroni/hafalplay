@@ -1,0 +1,41 @@
+name: Lapor bug
+description: Tampilan rusak, progres hilang, audio gagal, dsb.
+title: 'bug: '
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi?
+      description: Harapkan apa, kenyataannya apa.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah mengulang
+      placeholder: |
+        1. Buka surah ...
+        2. Pilih mode ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Perangkat & browser
+      placeholder: Samsung A54 · Chrome 130 / iPhone 13 · Safari
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot / error console
+      description: Tempel gambar atau pesan error bila ada.
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Sudah dicoba
+      options:
+        - label: Muncul juga di mode incognito (bukan efek cache lama)
+        - label: Sudah coba muat ulang halaman

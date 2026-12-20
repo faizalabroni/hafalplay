@@ -1,0 +1,25 @@
+{
+  "name": "hafalplay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HafalPlay — aplikasi belajar Al-Qur'an 30 juz untuk anak: susun kata ayat, tebak arti, sambil mendengar murottal.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "data": "python3 scripts/build-data.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "quran",
+    "al-quran",
+    "tahfizh",
+    "hafalan",
+    "anak",
+    "pwa",
+    "edukasi"
+  ],
+  "license": "MIT"
+}

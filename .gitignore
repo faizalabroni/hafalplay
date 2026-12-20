@@ -1,0 +1,18 @@
+# hasil build
+dist/
+*.zip
+
+# dependensi (kalau nanti ditambah)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# rahasia
+.env
+.env.*
+.wrangler/

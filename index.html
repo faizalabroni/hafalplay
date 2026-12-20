@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HafalPlay — Al-Qur'an 30 Juz, belajar hafalan sambil main</title>
+<meta name="description" content="Permainan susun kata dan tebak arti ayat Al-Qur'an untuk anak. 114 surah, 30 juz, 6.236 ayat, murottal per ayat, dan progres per anak. Gratis dibuka di HP, tablet, atau laptop.">
+<meta name="theme-color" content="#5B3FA8">
+<link rel="canonical" href="https://quran.abroni.id/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="abroni.id">
+
+<!-- Open Graph / sosial -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HafalPlay">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://quran.abroni.id/">
+<meta property="og:title" content="HafalPlay — Al-Qur'an 30 Juz">
+<meta property="og:description" content="Susun kata Arab dan tebak arti ayat, sambil mendengar murottalnya. 114 surah, 30 juz, progres per anak.">
+<meta property="og:image" content="https://quran.abroni.id/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HafalPlay — aplikasi susun ayat Al-Qur'an untuk anak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HafalPlay — Al-Qur'an 30 Juz">
+<meta name="twitter:description" content="Susun kata Arab dan tebak arti ayat, sambil mendengar murottalnya.">
+<meta name="twitter:image" content="https://quran.abroni.id/og-image.png">
+
+<!-- PWA / ikon -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HafalPlay">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.islamic.network" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <noscript><p style="padding:24px;font-family:sans-serif;text-align:center">HafalPlay butuh JavaScript. Aktifkan JavaScript di browser kamu, lalu buka lagi halaman ini.</p></noscript>
+  <div class="app">
+    <div class="screen" id="screen"></div>
+    <div id="overlay" class="overlay hidden"></div>
+    <div id="playerbar" class="playerbar hidden"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/quran-data.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    }
+  </script>
+</body>
+</html>
